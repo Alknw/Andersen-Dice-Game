@@ -1,0 +1,18 @@
+<div>
+  <p class="current-roll">
+    Your result:
+    <span [class.win]="isWin" [class.loss]="!isWin">
+      {{ currentRoll[0] }} / {{ currentRoll[1] }}
+    </span>
+  </p>
+
+  <app-roll-control
+    [isWin]="isWin"
+    (roll)="rollDice()">
+  </app-roll-control>
+
+  <p>History:</p>
+  <div class="history">
+    <p>{{ history | rollHistory }}</p>
+  </div>
+</div>
